@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mobile Recharge Portal</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: #f4f7f6; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+
+        /* Container & Card Flipping */
+        .container { width: 100%; max-width: 400px; padding: 20px; position: relative; }
+        .card { background: white; padding: 30px; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); width: 100%; transition: 0.5s ease; }
+        
+        /* Hidden States */
+        .card.hidden { display: none; }
+
+        /* Typography & Forms */
+        h2 { text-align: center; color: #333; margin-bottom: 20px; }
+        .input-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; color: #666; font-size: 14px; }
+        input, select { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 6px; font-size: 16px; outline: none; }
+        input:focus, select:focus { border-color: #4CAF50; }
+
+        /* Buttons */
+        button { width: 100%; padding: 12px; background-color: #4CAF50; color: white; border: none; border-radius: 6px; font-size: 16px; cursor: pointer; transition: 0.3s; }
+        button:hover { background-color: #45a049; }
+        .switch-text { text-align: center; margin-top: 15px; font-size: 14px; color: #666; }
+        .switch-text span { color: #4CAF50; cursor: pointer; text-decoration: underline; }
+
+        /* Success Message */
+        #success-msg { text-align: center; color: #4CAF50; font-weight: bold; margin-top: 20px; display: none; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- LOGIN CARD -->
+        <div class="card" id="login-card">
+            <h2>User Login</h2>
+            <form onsubmit="event.preventDefault(); showSection('recharge-card');">
+                <div class="input-group">
+                    <label>Mobile Number</label>
+                    <input type="tel" pattern="[0-9]{10}" placeholder="Enter 10-digit number" required>
+                </div>
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" placeholder="Enter password" required>
+                </div>
+                <button type="submit">Login</button>
+            </form>
+            <p class="switch-text">New here? <span onclick="toggleCard('login-card', 'signup-card')">Create an account</span></p>
+        </div>
+
+        <!-- SIGN UP CARD -->
+        <div class="card hidden" id="signup-card">
+            <h2>Sign Up</h2>
+            <form onsubmit="event.preventDefault(); toggleCard('signup-card', 'login-card'); alert('Account created! Please log in.');">
+                <div class="input-group">
+                    <label>Full Name</label>
+                    <input type="text" placeholder="John Doe" required>
+                </div>
+                <div class="input-group">
+                    <label>Mobile Number</label>
+                    <input type="tel" pattern="[0-9]{10}" placeholder="Enter 10-digit number" required>
+                </div>
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" placeholder="Create password" required>
+                </div>
+                <button type="submit">Register</button>
+            </form>
+            <p class="switch-text">Already have an account? <span onclick="toggleCard('signup-card', 'login-card')">Back to Login</span></p>
+        </div>
+
+        <!-- RECHARGE PORTAL CARD (Hidden until logged in) -->
+        <div class="card hidden" id="recharge-card">
+            <h2>Mobile Recharge</h2>
+            <form onsubmit="event.preventDefault(); processRecharge();">
+                <div class="input-group">
+                    <label>Mobile Number</label>
+                    <input type="tel" pattern="[0-9]{10}" placeholder="Enter 10-digit number" required>
+                </div>
+                <div class="input-group">
+                    <label>Operator</label>
+                    <select required>
+                        <option value="">Select Operator</option>
+                        <option value="jio">Jio</option>
+                        <option value="airtel">Airtel</option>
+                        <option value="vi">Vi</option>
+                        <option value="bsnl">BSNL</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Amount (₹)</label>
+                    <input type="number" placeholder="Enter Amount" min="10" required>
+                </div>
+                <button type="submit">Recharge Now</button>
+            </form>
+            <div id="success-msg">Recharge Successful!</div>
+            <p class="switch-text" style="margin-top:20px;"><span onclick="showSection('login-card')">Logout</span></p>
+        </div>
+    </div>
+
+    <script>
+        // Function to toggle between Login and Sign Up cards
+        function toggleCard(hideId, showId) {
+            document.getElementById(hideId).classList.add('hidden');
+            document.getElementById(showId).classList.remove('hidden');
+        }
+
+        // Function to navigate between auth and dashboard
+        function showSection(showId) {
+            document.getElementById('login-card').classList.add('hidden');
+            document.getElementById('signup-card').classList.add('hidden');
+            document.getElementById('recharge-card').classList.add('hidden');
+            document.getElementById(showId).classList.remove('hidden');
+        }
+
+        // Simulate a recharge process
+        function processRecharge() {
+            const successMsg = document.getElementById('success-msg');
+            successMsg.style.display = 'block';
+            setTimeout(() => {
+                successMsg.style.display = 'none';
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
